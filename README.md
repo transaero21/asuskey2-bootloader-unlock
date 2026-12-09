@@ -1,3 +1,28 @@
+## How to unlock
+
+Back up your data first: unlocking wipes the phone. Check that your device and ABL version are supported below, and install Android platform-tools and Python
+
+1. Boot the phone into bootloader / fastboot mode (or run `adb reboot bootloader` with USB debugging enabled)
+2. Run `fastboot oem gen-random` and copy the 32-character value shown as `Random Num`
+3. In this repository, generate the image for that value:
+
+   ```sh
+   python3 hasher.py RANDOM_NUM asuskey2.img
+   ```
+
+4. Without rebooting or running `gen-random` again, run:
+
+   ```sh
+   fastboot flash asuskey2 asuskey2.img
+   fastboot oem auth-hash
+   ```
+
+5. Only if `auth-hash` reports `Authorized Result : PASS`, unlock and confirm on the phone if prompted:
+
+   ```sh
+   fastboot flashing unlock
+   ```
+
 ## Supported
 
 | Device | Codename | Supported ABL | Unsupported ABL | ARB |
